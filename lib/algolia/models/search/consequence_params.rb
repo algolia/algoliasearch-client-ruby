@@ -216,6 +216,9 @@ module Algolia
       # Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
       attr_accessor :allow_re_ranking_on_personalization
 
+      # Whether to disable NeuralSearch for this search.
+      attr_accessor :disable_neural_search
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -295,7 +298,8 @@ module Algolia
           :query => :query,
           :automatic_facet_filters => :automaticFacetFilters,
           :automatic_optional_facet_filters => :automaticOptionalFacetFilters,
-          :allow_re_ranking_on_personalization => :allowReRankingOnPersonalization
+          :allow_re_ranking_on_personalization => :allowReRankingOnPersonalization,
+          :disable_neural_search => :disableNeuralSearch
         }
       end
 
@@ -378,7 +382,8 @@ module Algolia
           :query => :"ConsequenceQuery",
           :automatic_facet_filters => :"AutomaticFacetFilters",
           :automatic_optional_facet_filters => :"AutomaticFacetFilters",
-          :allow_re_ranking_on_personalization => :"Boolean"
+          :allow_re_ranking_on_personalization => :"Boolean",
+          :disable_neural_search => :"Boolean"
         }
       end
 
@@ -399,7 +404,8 @@ module Algolia
           :"BaseSearchParamsWithoutQuery",
           :"IndexSettingsAsSearchParams",
           :"Params",
-          :"SearchParamsAllowReRanking"
+          :"SearchParamsAllowReRanking",
+          :"SearchParamsDisableNeuralSearch"
         ]
       end
 
@@ -765,6 +771,10 @@ module Algolia
         if attributes.key?(:allow_re_ranking_on_personalization)
           self.allow_re_ranking_on_personalization = attributes[:allow_re_ranking_on_personalization]
         end
+
+        if attributes.key?(:disable_neural_search)
+          self.disable_neural_search = attributes[:disable_neural_search]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -848,7 +858,8 @@ module Algolia
           query == other.query &&
           automatic_facet_filters == other.automatic_facet_filters &&
           automatic_optional_facet_filters == other.automatic_optional_facet_filters &&
-          allow_re_ranking_on_personalization == other.allow_re_ranking_on_personalization
+          allow_re_ranking_on_personalization == other.allow_re_ranking_on_personalization &&
+          disable_neural_search == other.disable_neural_search
       end
 
       # @see the `==` method
@@ -937,7 +948,8 @@ module Algolia
           query,
           automatic_facet_filters,
           automatic_optional_facet_filters,
-          allow_re_ranking_on_personalization
+          allow_re_ranking_on_personalization,
+          disable_neural_search
         ].hash
       end
 
