@@ -13,13 +13,17 @@ module Algolia
 
       attr_accessor :applied_rules
 
+      # Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value.
+      attr_accessor :nb_inner_queries
+
       attr_accessor :additional_properties
 
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
           :algolia_object_id => :objectID,
-          :applied_rules => :appliedRules
+          :applied_rules => :appliedRules,
+          :nb_inner_queries => :nbInnerQueries
         }
       end
 
@@ -27,7 +31,8 @@ module Algolia
       def self.types_mapping
         {
           :algolia_object_id => :"String",
-          :applied_rules => :"Array<CompositionRunAppliedRules>"
+          :applied_rules => :"Array<CompositionRunAppliedRules>",
+          :nb_inner_queries => :"Integer"
         }
       end
 
@@ -60,6 +65,10 @@ module Algolia
           end
         end
 
+        if attributes.key?(:nb_inner_queries)
+          self.nb_inner_queries = attributes[:nb_inner_queries]
+        end
+
         # add extra attribute to additional_properties
         self.additional_properties ||= {}
         self.additional_properties.merge!(attributes.reject { |k, _| self.class.attribute_map.key?(k.to_sym) })
@@ -71,7 +80,8 @@ module Algolia
         return true if self.equal?(other)
         self.class == other.class &&
           algolia_object_id == other.algolia_object_id &&
-          applied_rules == other.applied_rules
+          applied_rules == other.applied_rules &&
+          nb_inner_queries == other.nb_inner_queries
       end
 
       # @see the `==` method
@@ -83,7 +93,7 @@ module Algolia
       # Calculates hash code according to all attributes.
       # @return [Integer] Hash code
       def hash
-        [algolia_object_id, applied_rules].hash
+        [algolia_object_id, applied_rules, nb_inner_queries].hash
       end
 
       # Builds the object from hash

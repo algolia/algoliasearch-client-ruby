@@ -22,6 +22,8 @@ module Algolia
       # A mapping of sorting labels to the indices (or replicas) that implement those sorting rules. When the composition is run, the API ignores a sorting index that is unrelated to the targeted indices. The response reports it in the `errors` field. Each key is the label your frontend sends at runtime (for example, \"Price (asc)\"), and each value is the name of the index that should be queried when that label is selected.  When a request includes a \"sortBy\" parameter, the platform looks up the corresponding index in this mapping and uses it to execute the query. The main targeted index is replaced with the sorting strategy index it is mapped to.  Up to 20 sorting strategies can be defined.
       attr_accessor :sorting_strategy
 
+      attr_accessor :_metadata
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -29,7 +31,8 @@ module Algolia
           :name => :name,
           :description => :description,
           :behavior => :behavior,
-          :sorting_strategy => :sortingStrategy
+          :sorting_strategy => :sortingStrategy,
+          :_metadata => :_metadata
         }
       end
 
@@ -40,7 +43,8 @@ module Algolia
           :name => :"String",
           :description => :"String",
           :behavior => :"CompositionBehavior",
-          :sorting_strategy => :"Hash<String, String>"
+          :sorting_strategy => :"Hash<String, String>",
+          :_metadata => :"CompositionMetadata"
         }
       end
 
@@ -101,6 +105,10 @@ module Algolia
             self.sorting_strategy = value
           end
         end
+
+        if attributes.key?(:_metadata)
+          self._metadata = attributes[:_metadata]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -112,7 +120,8 @@ module Algolia
           name == other.name &&
           description == other.description &&
           behavior == other.behavior &&
-          sorting_strategy == other.sorting_strategy
+          sorting_strategy == other.sorting_strategy &&
+          _metadata == other._metadata
       end
 
       # @see the `==` method
@@ -124,7 +133,7 @@ module Algolia
       # Calculates hash code according to all attributes.
       # @return [Integer] Hash code
       def hash
-        [algolia_object_id, name, description, behavior, sorting_strategy].hash
+        [algolia_object_id, name, description, behavior, sorting_strategy, _metadata].hash
       end
 
       # Builds the object from hash
