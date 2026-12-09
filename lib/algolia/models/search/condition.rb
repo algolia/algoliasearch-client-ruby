@@ -22,6 +22,9 @@ module Algolia
       # Filters that trigger the rule.  You can add filters using the syntax `facet:value` so that the rule is triggered, when the specific filter is selected. You can use `filters` on its own or combine it with the `pattern` parameter. You can't combine multiple filters with `OR` and you can't use numeric filters.
       attr_accessor :filters
 
+      # Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches. Requires `context`.
+      attr_accessor :exclude_contexts
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -29,7 +32,8 @@ module Algolia
           :anchoring => :anchoring,
           :alternatives => :alternatives,
           :context => :context,
-          :filters => :filters
+          :filters => :filters,
+          :exclude_contexts => :excludeContexts
         }
       end
 
@@ -40,7 +44,8 @@ module Algolia
           :anchoring => :"Anchoring",
           :alternatives => :"Boolean",
           :context => :"String",
-          :filters => :"String"
+          :filters => :"String",
+          :exclude_contexts => :"Array<String>"
         }
       end
 
@@ -93,6 +98,12 @@ module Algolia
         if attributes.key?(:filters)
           self.filters = attributes[:filters]
         end
+
+        if attributes.key?(:exclude_contexts)
+          if (value = attributes[:exclude_contexts]).is_a?(Array)
+            self.exclude_contexts = value
+          end
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -104,7 +115,8 @@ module Algolia
           anchoring == other.anchoring &&
           alternatives == other.alternatives &&
           context == other.context &&
-          filters == other.filters
+          filters == other.filters &&
+          exclude_contexts == other.exclude_contexts
       end
 
       # @see the `==` method
@@ -116,7 +128,7 @@ module Algolia
       # Calculates hash code according to all attributes.
       # @return [Integer] Hash code
       def hash
-        [pattern, anchoring, alternatives, context, filters].hash
+        [pattern, anchoring, alternatives, context, filters, exclude_contexts].hash
       end
 
       # Builds the object from hash
