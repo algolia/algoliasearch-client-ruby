@@ -24,17 +24,14 @@ module Algolia
       def self.types_mapping
         {
           :name => :"String",
-          :input => :"ProviderInputNullable"
+          :input => :"ProviderInput"
         }
       end
 
       # List of attributes with nullable: true
       def self.openapi_nullable
         Set.new(
-          [
-            :name,
-            :input
-          ]
+          []
         )
       end
 

@@ -7,7 +7,7 @@ require "time"
 
 module Algolia
   module AgentStudio
-    module ProviderInputNullable
+    module ProviderInput
       class << self
         # List of class defined in oneOf (OpenAPI v3)
         def openapi_one_of

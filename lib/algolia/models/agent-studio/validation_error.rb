@@ -14,12 +14,18 @@ module Algolia
 
       attr_accessor :type
 
+      attr_accessor :input
+
+      attr_accessor :ctx
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
           :loc => :loc,
           :msg => :msg,
-          :type => :type
+          :type => :type,
+          :input => :input,
+          :ctx => :ctx
         }
       end
 
@@ -28,14 +34,18 @@ module Algolia
         {
           :loc => :"Array<LocationItemUnion>",
           :msg => :"String",
-          :type => :"String"
+          :type => :"String",
+          :input => :"Object",
+          :ctx => :"Object"
         }
       end
 
       # List of attributes with nullable: true
       def self.openapi_nullable
         Set.new(
-          []
+          [
+            :input
+          ]
         )
       end
 
@@ -81,6 +91,14 @@ module Algolia
         else
           self.type = nil
         end
+
+        if attributes.key?(:input)
+          self.input = attributes[:input]
+        end
+
+        if attributes.key?(:ctx)
+          self.ctx = attributes[:ctx]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -90,7 +108,9 @@ module Algolia
         self.class == other.class &&
           loc == other.loc &&
           msg == other.msg &&
-          type == other.type
+          type == other.type &&
+          input == other.input &&
+          ctx == other.ctx
       end
 
       # @see the `==` method
@@ -102,7 +122,7 @@ module Algolia
       # Calculates hash code according to all attributes.
       # @return [Integer] Hash code
       def hash
-        [loc, msg, type].hash
+        [loc, msg, type, input, ctx].hash
       end
 
       # Builds the object from hash
