@@ -33,6 +33,15 @@ module Algolia
       # Tags to apply to the query for [segmenting analytics data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).
       attr_accessor :analytics_tags
 
+      # Whether to enable rules.
+      attr_accessor :enable_rules
+
+      # Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.
+      attr_accessor :rule_contexts
+
+      # Whether the search response should include detailed ranking information.
+      attr_accessor :get_ranking_info
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -44,7 +53,10 @@ module Algolia
           :attributes_to_retrieve => :attributesToRetrieve,
           :analytics => :analytics,
           :click_analytics => :clickAnalytics,
-          :analytics_tags => :analyticsTags
+          :analytics_tags => :analyticsTags,
+          :enable_rules => :enableRules,
+          :rule_contexts => :ruleContexts,
+          :get_ranking_info => :getRankingInfo
         }
       end
 
@@ -59,7 +71,10 @@ module Algolia
           :attributes_to_retrieve => :"Array<String>",
           :analytics => :"Boolean",
           :click_analytics => :"Boolean",
-          :analytics_tags => :"Array<String>"
+          :analytics_tags => :"Array<String>",
+          :enable_rules => :"Boolean",
+          :rule_contexts => :"Array<String>",
+          :get_ranking_info => :"Boolean"
         }
       end
 
@@ -134,6 +149,20 @@ module Algolia
             self.analytics_tags = value
           end
         end
+
+        if attributes.key?(:enable_rules)
+          self.enable_rules = attributes[:enable_rules]
+        end
+
+        if attributes.key?(:rule_contexts)
+          if (value = attributes[:rule_contexts]).is_a?(Array)
+            self.rule_contexts = value
+          end
+        end
+
+        if attributes.key?(:get_ranking_info)
+          self.get_ranking_info = attributes[:get_ranking_info]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -149,7 +178,10 @@ module Algolia
           attributes_to_retrieve == other.attributes_to_retrieve &&
           analytics == other.analytics &&
           click_analytics == other.click_analytics &&
-          analytics_tags == other.analytics_tags
+          analytics_tags == other.analytics_tags &&
+          enable_rules == other.enable_rules &&
+          rule_contexts == other.rule_contexts &&
+          get_ranking_info == other.get_ranking_info
       end
 
       # @see the `==` method
@@ -170,7 +202,10 @@ module Algolia
           attributes_to_retrieve,
           analytics,
           click_analytics,
-          analytics_tags
+          analytics_tags,
+          enable_rules,
+          rule_contexts,
+          get_ranking_info
         ].hash
       end
 
