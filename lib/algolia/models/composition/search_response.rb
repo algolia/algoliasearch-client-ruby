@@ -10,7 +10,7 @@ module Algolia
     class SearchResponse
       attr_accessor :compositions
 
-      # Search results.
+      # Search result sets or provider payloads, in feed order.
       attr_accessor :results
 
       # Non-critical errors encountered while processing the request that may have affected the returned results (for example, an external provider failure that fell back to another result set).
@@ -31,7 +31,7 @@ module Algolia
       def self.types_mapping
         {
           :compositions => :"CompositionsSearchResponse",
-          :results => :"Array<SearchResultsItem>",
+          :results => :"Array<FeedResult>",
           :errors => :"Array<ProcessingError>"
         }
       end

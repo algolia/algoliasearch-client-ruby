@@ -7,14 +7,15 @@ require "time"
 
 module Algolia
   module Composition
-    # An object containing either an `injection` or `multifeed` behavior schema, but not both.
+    # An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
     module CompositionBehavior
       class << self
         # List of class defined in oneOf (OpenAPI v3)
         def openapi_one_of
           [
             :"CompositionInjectionBehavior",
-            :"CompositionMultifeedBehavior"
+            :"CompositionMultifeedBehavior",
+            :"CompositionPassthroughBehavior"
           ]
         end
 
