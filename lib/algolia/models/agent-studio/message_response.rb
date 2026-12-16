@@ -43,6 +43,8 @@ module Algolia
 
       attr_accessor :metadata
 
+      attr_accessor :prompt_shortcut
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -62,7 +64,8 @@ module Algolia
           :turn_context => :turnContext,
           :events => :events,
           :guardrail => :guardrail,
-          :metadata => :metadata
+          :metadata => :metadata,
+          :prompt_shortcut => :promptShortcut
         }
       end
 
@@ -85,7 +88,8 @@ module Algolia
           :turn_context => :"Hash<String, Object>",
           :events => :"Array<MessageEvent>",
           :guardrail => :"GuardrailOutcome",
-          :metadata => :"Hash<String, Object>"
+          :metadata => :"Hash<String, Object>",
+          :prompt_shortcut => :"PromptShortcutResponse"
         }
       end
 
@@ -102,7 +106,8 @@ module Algolia
             :is_cache_hit,
             :turn_context,
             :guardrail,
-            :metadata
+            :metadata,
+            :prompt_shortcut
           ]
         )
       end
@@ -221,6 +226,10 @@ module Algolia
             self.metadata = value
           end
         end
+
+        if attributes.key?(:prompt_shortcut)
+          self.prompt_shortcut = attributes[:prompt_shortcut]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -244,7 +253,8 @@ module Algolia
           turn_context == other.turn_context &&
           events == other.events &&
           guardrail == other.guardrail &&
-          metadata == other.metadata
+          metadata == other.metadata &&
+          prompt_shortcut == other.prompt_shortcut
       end
 
       # @see the `==` method
@@ -273,7 +283,8 @@ module Algolia
           turn_context,
           events,
           guardrail,
-          metadata
+          metadata,
+          prompt_shortcut
         ].hash
       end
 

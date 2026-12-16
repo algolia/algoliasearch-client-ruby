@@ -1247,6 +1247,7 @@ module Algolia
     # @param start_date [String] Filter conversations created after this date (format: YYYY-MM-DD).
     # @param end_date [String] Filter conversations created before this date (format: YYYY-MM-DD).
     # @param ephemeral [Boolean] Filter by ephemeral (not retained) conversations; omit to include both.
+    # @param x_algolia_secure_user_token [String] The X-Algolia-Secure-User-Token.
     # @param request_options: The request options to send along with the query, they will be merged with the transporter base parameters (headers, query params, timeouts, etc.). (optional)
     # @return [Http::Response] the response
     def export_conversations_with_http_info(
@@ -1254,6 +1255,7 @@ module Algolia
       start_date = nil,
       end_date = nil,
       ephemeral = nil,
+      x_algolia_secure_user_token = nil,
       request_options = {}
     )
       # verify the required parameter 'agent_id' is set
@@ -1275,6 +1277,10 @@ module Algolia
       query_params[:ephemeral] = ephemeral unless ephemeral.nil?
       query_params = query_params.merge(request_options[:query_params]) unless request_options[:query_params].nil?
       header_params = {}
+      unless x_algolia_secure_user_token.nil?
+        header_params[:"X-Algolia-Secure-User-Token"] = x_algolia_secure_user_token
+      end
+
       header_params = header_params.merge(request_options[:header_params]) unless request_options[:header_params].nil?
 
       post_body = request_options[:debug_body]
@@ -1298,10 +1304,25 @@ module Algolia
     # @param start_date [String] Filter conversations created after this date (format: YYYY-MM-DD).
     # @param end_date [String] Filter conversations created before this date (format: YYYY-MM-DD).
     # @param ephemeral [Boolean] Filter by ephemeral (not retained) conversations; omit to include both.
+    # @param x_algolia_secure_user_token [String] The X-Algolia-Secure-User-Token.
     # @param request_options: The request options to send along with the query, they will be merged with the transporter base parameters (headers, query params, timeouts, etc.). (optional)
     # @return [Array<ConversationFullResponse>]
-    def export_conversations(agent_id, start_date = nil, end_date = nil, ephemeral = nil, request_options = {})
-      response = export_conversations_with_http_info(agent_id, start_date, end_date, ephemeral, request_options)
+    def export_conversations(
+      agent_id,
+      start_date = nil,
+      end_date = nil,
+      ephemeral = nil,
+      x_algolia_secure_user_token = nil,
+      request_options = {}
+    )
+      response = export_conversations_with_http_info(
+        agent_id,
+        start_date,
+        end_date,
+        ephemeral,
+        x_algolia_secure_user_token,
+        request_options
+      )
       @api_client.deserialize(
         response.body,
         request_options[:debug_return_type] || "Array<AgentStudio::ConversationFullResponse>"
